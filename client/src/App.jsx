@@ -1,11 +1,38 @@
-import './App.css';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+
+function Page({ title }) {
+  return (
+    <section>
+      <h2 className="text-2xl font-bold text-slate-800">{title}</h2>
+
+      <p className="mt-2 text-slate-500">
+        This page will be built next.
+      </p>
+    </section>
+  );
+}
 
 function App() {
   return (
-    <div className="app">
-      <h1>Business CRM</h1>
-      <p>CRM frontend is ready.</p>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Page title="Dashboard" />} />
+        <Route path="/leads" element={<Page title="Leads" />} />
+        <Route path="/clients" element={<Page title="Clients" />} />
+        <Route path="/pipeline" element={<Page title="Pipeline" />} />
+        <Route path="/quotations" element={<Page title="Quotations" />} />
+        <Route path="/activities" element={<Page title="Activities" />} />
+        <Route path="/meetings" element={<Page title="Meetings" />} />
+        <Route path="/reports" element={<Page title="Reports" />} />
+        <Route
+          path="/notifications"
+          element={<Page title="Notifications" />}
+        />
+        <Route path="/users" element={<Page title="Users" />} />
+        <Route path="/settings" element={<Page title="Settings" />} />
+      </Route>
+    </Routes>
   );
 }
 
