@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 function Page({ title }) {
   return (
@@ -17,7 +18,7 @@ function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Page title="Dashboard" />} />
+        <Route path="/" element={<Dashboard />} />
         <Route path="/leads" element={<Page title="Leads" />} />
         <Route path="/clients" element={<Page title="Clients" />} />
         <Route path="/pipeline" element={<Page title="Pipeline" />} />

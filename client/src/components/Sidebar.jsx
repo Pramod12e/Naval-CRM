@@ -58,7 +58,7 @@ function Sidebar() {
   };
 
   return (
-    <aside className="flex min-h-screen w-64 flex-col border-r border-slate-100 bg-white px-4 py-6">
+   <aside className="flex h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-slate-100 bg-white px-4 py-6">
       <div className="mb-10 flex items-center px-3">
         <img
           src="/images/naval-software-logo.png"
