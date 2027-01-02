@@ -1,0 +1,12 @@
+import { FileText, MoreHorizontal, Plus, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useQuotations } from '../context/QuotationContext.jsx';
+
+function Quotations() {
+  const { quotations } = useQuotations();
+  return <div className="space-y-6">
+    <div className="flex items-center justify-between"><div><p className="text-sm text-slate-400">Sales</p><h2 className="mt-1 text-2xl font-bold text-slate-800">Quotations</h2><p className="mt-2 text-sm text-slate-500">Create and track customer price proposals.</p></div><Link to="/quotations/new" className="flex items-center gap-2 rounded-xl bg-[#795579] px-4 py-3 text-sm font-medium text-white"><Plus size={17}/> New Quotation</Link></div>
+    <div className="rounded-2xl border border-slate-100 bg-white shadow-sm"><div className="border-b border-slate-100 p-5"><div className="relative max-w-sm"><Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/><input placeholder="Search quotations..." className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none"/></div></div><div className="overflow-x-auto"><table className="w-full min-w-[900px] text-left"><thead className="bg-slate-50 text-xs uppercase text-slate-400"><tr><th className="px-5 py-4">Quotation</th><th className="px-5 py-4">Customer</th><th className="px-5 py-4">Amount</th><th className="px-5 py-4">Valid Until</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Action</th></tr></thead><tbody>{quotations.map((quotation) => <tr key={quotation.id} className="border-t border-slate-100 text-sm"><td className="px-5 py-4"><Link to={`/quotations/${quotation.id}`} className="font-semibold text-[#795579]"><FileText className="mr-2 inline" size={16}/>{quotation.number}</Link></td><td className="px-5 py-4 text-slate-700">{quotation.customer}</td><td className="px-5 py-4 font-semibold">{quotation.total}</td><td className="px-5 py-4 text-slate-600">{quotation.validUntil || '-'}</td><td className="px-5 py-4"><span className="rounded-full bg-purple-50 px-3 py-1 text-xs text-purple-700">{quotation.status}</span></td><td className="px-5 py-4"><Link to={`/quotations/${quotation.id}`}><MoreHorizontal size={18} className="text-slate-400"/></Link></td></tr>)}</tbody></table></div>{quotations.length === 0 && <div className="p-12 text-center text-sm text-slate-400">No quotations yet. Create one from a lead or client.</div>}</div>
+  </div>;
+}
+export default Quotations;

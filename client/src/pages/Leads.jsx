@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useLeads } from '../context/LeadContext.jsx';
 import {
   Archive,
   CalendarDays,
@@ -13,51 +14,6 @@ import {
   Plus,
   Search,
 } from 'lucide-react';
-
-const leads = [
-  {
-    id: 'lead-001',
-    title: 'Mobile App Development',
-    company: 'ABC Technologies',
-    contact: 'Rahul Sharma',
-    email: 'rahul@abc.com',
-    phone: '+91 98765 43210',
-    service: 'Mobile Application',
-    source: 'Referral',
-    priority: 'High',
-    revenue: '₹12.5L',
-    followUp: 'Today',
-    status: 'Negotiation',
-  },
-  {
-    id: 'lead-002',
-    title: 'CRM Development',
-    company: 'BrightApps Pvt Ltd',
-    contact: 'Neha Verma',
-    email: 'neha@brightapps.com',
-    phone: '+91 98765 12345',
-    service: 'CRM Software',
-    source: 'LinkedIn',
-    priority: 'Medium',
-    revenue: '₹8.2L',
-    followUp: 'Tomorrow',
-    status: 'Quotation Sent',
-  },
-  {
-    id: 'lead-003',
-    title: 'Website Development',
-    company: 'BluePeak Technologies',
-    contact: 'Amit Singh',
-    email: 'amit@bluepeak.com',
-    phone: '+91 98765 67890',
-    service: 'Web Application',
-    source: 'Website',
-    priority: 'Low',
-    revenue: '₹6.8L',
-    followUp: '28 Mar 2026',
-    status: 'Requirement Received',
-  },
-];
 
 const statusStyles = {
   New: 'bg-slate-100 text-slate-600',
@@ -77,6 +33,7 @@ const priorityStyles = {
 
 function Leads() {
   const navigate = useNavigate();
+  const { leads, archiveLead } = useLeads();
   const [openMenuId, setOpenMenuId] = useState(null);
 
   const handleRowClick = (leadId) => {
@@ -116,10 +73,10 @@ function Leads() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryCard label="Total Leads" value="128" color="text-slate-800" />
-        <SummaryCard label="New Leads" value="18" color="text-blue-600" />
-        <SummaryCard label="High Priority" value="9" color="text-red-600" />
-        <SummaryCard label="Expected Revenue" value="₹42.8L" color="text-green-600" />
+        <SummaryCard label="Total Leads" value={leads.length} color="text-slate-800" />
+        <SummaryCard label="New Leads" value={leads.filter((lead) => lead.status === 'New').length} color="text-blue-600" />
+        <SummaryCard label="High Priority" value={leads.filter((lead) => lead.priority === 'High').length} color="text-red-600" />
+        <SummaryCard label="Expected Revenue" value={leads.reduce((total, lead) => total + (Number.parseFloat(lead.expectedRevenue?.replace(/[^0-9.]/g, '')) || 0), 0).toFixed(1) + 'L'} color="text-green-600" />
       </div>
 
       <div className="rounded-2xl border border-slate-100 bg-white shadow-sm">
@@ -198,7 +155,7 @@ function Leads() {
 
                   <td className="px-5 py-4">
                     <p className="font-medium text-slate-700">
-                      {lead.contact}
+                      {lead.contactPerson}
                     </p>
 
                     <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
@@ -213,10 +170,10 @@ function Leads() {
                   </td>
 
                   <td className="px-5 py-4 text-slate-600">
-                    {lead.service}
+                    {lead.requiredService}
 
                     <p className="mt-1 text-xs text-slate-400">
-                      Source: {lead.source}
+                      Source: {lead.leadSource}
                     </p>
                   </td>
 
@@ -227,13 +184,13 @@ function Leads() {
                   </td>
 
                   <td className="px-5 py-4 font-semibold text-slate-700">
-                    {lead.revenue}
+                      {lead.expectedRevenue}
                   </td>
 
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2 text-slate-600">
                       <CalendarDays size={15} />
-                      {lead.followUp}
+                      {lead.followUpDate}
                     </div>
                   </td>
 
@@ -269,7 +226,7 @@ function Leads() {
 
                         <button
                           type="button"
-                          onClick={() => console.log('Archive:', lead.id)}
+                          onClick={() => archiveLead(lead.id)}
                           className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
                         >
                           <Archive size={16} />
@@ -286,7 +243,7 @@ function Leads() {
 
         <div className="flex items-center justify-between border-t border-slate-100 px-5 py-4">
           <p className="text-sm text-slate-400">
-            Showing 3 of 128 leads
+            Showing {leads.length} leads
           </p>
 
           <div className="flex gap-2">

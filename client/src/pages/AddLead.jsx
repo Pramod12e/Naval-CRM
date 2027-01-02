@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Paperclip, Save } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useLeads } from '../context/LeadContext.jsx';
 
 const initialForm = {
   title: '',
@@ -24,6 +25,8 @@ const initialForm = {
 };
 
 function AddLead() {
+  const { addLead } = useLeads();
+  const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
 
   const handleChange = (event) => {
@@ -38,9 +41,14 @@ function AddLead() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    console.log('New lead:', form);
+    addLead({
+      ...form,
+      company: form.companyName,
+      attachment: form.attachment?.name || '',
+    });
 
-    alert('Lead saved locally. Backend connection will be added later.');
+    alert('Lead added successfully.');
+    navigate('/leads');
   };
 
   return (

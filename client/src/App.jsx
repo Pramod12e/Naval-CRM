@@ -5,6 +5,12 @@ import BusinessDashboard from './pages/BusinessDashboard.jsx';
 import Leads from './pages/Leads.jsx';
 import AddLead from './pages/AddLead.jsx';
 import LeadDetails from './pages/LeadDetails.jsx';
+import Pipeline from './pages/Pipeline.jsx';
+import Clients from './pages/Clients.jsx';
+import ClientDetails from './pages/ClientDetails.jsx';
+import Quotations from './pages/Quotations.jsx';
+import AddQuotation from './pages/AddQuotation.jsx';
+import QuotationDetails from './pages/QuotationDetails.jsx';
 
 
 function Page({ title }) {
@@ -35,9 +41,12 @@ function App() {
         <Route path="/leads" element={<Leads />} />
         <Route path="/leads/new" element={<AddLead />} />
         <Route path="/leads/:id" element={<LeadDetails />} />
-        <Route path="/clients" element={<Page title="Clients" />} />
-        <Route path="/pipeline" element={<Page title="Pipeline" />} />
-        <Route path="/quotations" element={<Page title="Quotations" />} />
+        <Route path="/clients" element={<Clients />} />
+        <Route path="/clients/:id" element={<ClientDetails />} />
+        <Route path="/pipeline" element={<Pipeline />} />
+        <Route path="/quotations" element={<Quotations />} />
+        <Route path="/quotations/new" element={<AddQuotation />} />
+        <Route path="/quotations/:id" element={<QuotationDetails />} />
         <Route path="/activities" element={<Page title="Activities" />} />
         <Route path="/meetings" element={<Page title="Meetings" />} />
         <Route path="/reports" element={<Page title="Reports" />} />

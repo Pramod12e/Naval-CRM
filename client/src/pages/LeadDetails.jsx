@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   CalendarDays,
@@ -12,7 +12,8 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams ,useLocation} from 'react-router-dom';
+import { useLeads } from '../context/LeadContext.jsx';
 
 const initialLead = {
   title: 'Mobile App Development',
@@ -67,13 +68,31 @@ const auditHistory = [
 
 function LeadDetails() {
   const { id } = useParams();
+  const location = useLocation();
 
   const currentUserRole = 'CEO_ADMIN';
   // Change to 'BUSINESS_HEAD' to test the Business Head view.
 
-  const [lead, setLead] = useState(initialLead);
-  const [draftLead, setDraftLead] = useState(initialLead);
-  const [isEditing, setIsEditing] = useState(false);
+  const { getLeadById, updateLead } = useLeads();
+  const lead = getLeadById(id);
+  const [draftLead, setDraftLead] = useState(lead || null);
+ const [isEditing, setIsEditing] = useState(
+  location.state?.openEdit === true
+);
+
+  useEffect(() => {
+    if (lead) {
+      setDraftLead(lead);
+    }
+  }, [lead]);
+
+  if (!lead || !draftLead) {
+    return (
+      <div className="rounded-2xl bg-white p-6 text-slate-600">
+        Lead not found.
+      </div>
+    );
+  }
 
   const startEditing = () => {
     setDraftLead(lead);
@@ -102,9 +121,11 @@ function LeadDetails() {
       return;
     }
 
-    setLead(draftLead);
+    updateLead(id, draftLead);
     setIsEditing(false);
   };
+
+
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">

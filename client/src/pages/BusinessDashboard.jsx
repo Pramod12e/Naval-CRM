@@ -96,7 +96,7 @@ function BusinessDashboard() {
                 <div>
                   <p className="text-sm text-slate-500">{card.title}</p>
 
-                  <h3 className="mt-3 text-2xl font-bold text-slate-800">
+                  <h3 className="mt-3 text-2xl font-bdadsold text-slate-800">
                     {card.value}
                   </h3>
                 </div>
